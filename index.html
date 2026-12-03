@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0C0D0F">
+  <title>Санкт-Петербург · Исаакиевский собор</title>
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="fonts/plex-mono.ttf" as="font" type="font/ttf" crossorigin>
+  <style>
+    @font-face{font-family:"IBM Plex Mono";src:url("fonts/plex-mono.ttf") format("truetype");font-display:swap}
+    html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#0C0D0F}
+    .panel{position:fixed;inset:0}
+    iframe{display:block;width:100%;height:100%;border:0;background:#0C0D0F}
+    [role=tablist]{position:fixed;z-index:1;top:max(32px,env(safe-area-inset-top));left:max(40px,env(safe-area-inset-left));
+      display:flex;gap:24px;font:400 12px/1.4 "IBM Plex Mono",monospace;letter-spacing:.06em}
+    [role=tab]{appearance:none;margin:0;padding:0 0 3px;border:0;border-bottom:1px solid transparent;background:none;
+      font:inherit;letter-spacing:inherit;text-transform:uppercase;color:#5E6368;cursor:pointer}
+    [role=tab]:hover{color:#B9C8FF}
+    [role=tab][aria-selected=true]{color:#F7F7F5;border-bottom-color:#F7F7F5;cursor:default}
+    [role=tab]:focus-visible{outline:1px solid #B9C8FF;outline-offset:4px}
+    /* What each model spent on its scene, under the tabs. */
+    .stats{position:fixed;z-index:1;top:calc(max(32px,env(safe-area-inset-top)) + 44px);left:max(40px,env(safe-area-inset-left));
+      width:260px;pointer-events:none;font:400 10px/1.4 "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase}
+    .stats dl{display:grid;grid-template-columns:1fr auto;column-gap:16px;margin:0}
+    .stats dt,.stats dd{margin:0;padding:5px 0;border-bottom:1px solid rgba(225,230,238,.07)}
+    .stats dt{color:#5E6368;white-space:nowrap}
+    .stats dt.sub{padding-left:12px}
+    .stats dd{color:#A7ACB3;text-align:right;white-space:nowrap}
+    .stats dd.key{color:#F7F7F5}
+    .stats p{margin:10px 0 0;color:#5E6368;text-transform:none;letter-spacing:.02em}
+    /* On a phone the caption of each scene needs the whole width, so the tabs get their own strip. */
+    @media (max-width:700px){
+      [role=tablist]{top:0;left:0;right:0;height:44px;padding:14px max(16px,env(safe-area-inset-left)) 0;background:#0C0D0F}
+      .panel{top:44px;height:calc(100% - 44px)}
+      .stats{top:auto;bottom:max(16px,env(safe-area-inset-bottom));left:16px;width:calc(100% - 32px);max-width:343px}
+      .stats dt,.stats dd{padding:3px 0}
+    }
+    @media (min-width:701px) and (max-height:500px){
+      [role=tablist]{top:max(16px,env(safe-area-inset-top));left:max(16px,env(safe-area-inset-left))}
+      .stats{top:calc(max(16px,env(safe-area-inset-top)) + 36px);left:max(16px,env(safe-area-inset-left));width:220px}
+      .stats dt,.stats dd{padding:3px 0}
+    }
+  </style>
+</head>
+<body>
+  <nav role="tablist" aria-label="Модель собора">
+    <button role="tab" id="tab-astra" aria-controls="panel" data-key="astra" data-src="astra.html">Astra</button>
+    <button role="tab" id="tab-opus" aria-controls="panel" data-key="opus" data-src="opus/index.html">Opus</button>
+    <button role="tab" id="tab-kimi" aria-controls="panel" data-key="kimi" data-src="kimi/index.html">Kimi</button>
+  </nav>
+  <section class="stats" lang="en" aria-label="Model run statistics">
+    <div data-key="astra">
+    <dl>
+      <dt>Model</dt><dd>GPT-6.2 Astra</dd>
+      <dt>Reasoning</dt><dd>xHigh</dd>
+      <dt>Time</dt><dd class="key">12 min 21 s</dd>
+      <dt>Input tokens</dt><dd>3&nbsp;943&nbsp;901</dd>
+      <dt class="sub">of which cached</dt><dd>3&nbsp;869&nbsp;952</dd>
+      <dt>Output tokens</dt><dd>25&nbsp;319</dd>
+      <dt>Total tokens</dt><dd class="key">3&nbsp;969&nbsp;220</dd>
+      <dt>Excl. cache</dt><dd class="key">99&nbsp;268</dd>
+    </dl>
+    <p>Made in one run from the prompt, with no comments or changes from the user.</p>
+    </div>
+    <div data-key="opus" hidden>
+    <dl>
+      <dt>Model</dt><dd>Claude Opus 5.5</dd>
+      <dt>Reasoning</dt><dd>High</dd>
+      <dt>Time</dt><dd class="key">≈ 33 min</dd>
+      <dt>Input tokens</dt><dd>18&nbsp;474&nbsp;296</dd>
+      <dt class="sub">of which cached</dt><dd>18&nbsp;201&nbsp;275</dd>
+      <dt>Output tokens</dt><dd>140&nbsp;037</dd>
+      <dt>Total tokens</dt><dd class="key">18&nbsp;614&nbsp;333</dd>
+      <dt>Excl. cache</dt><dd class="key">413&nbsp;058</dd>
+    </dl>
+    <p>Made in one run from the prompt, with no comments or changes from the user.</p>
+    </div>
+    <div data-key="kimi" hidden>
+    <dl>
+      <dt>Model</dt><dd>Kimi</dd>
+      <dt>Reasoning</dt><dd>—</dd>
+      <dt>Time</dt><dd class="key" id="kimi-time">≈ 2 h 25 min</dd>
+      <dt>Input tokens</dt><dd>—</dd>
+      <dt class="sub">of which cached</dt><dd>—</dd>
+      <dt>Output tokens</dt><dd>—</dd>
+      <dt>Total tokens</dt><dd class="key">—</dd>
+      <dt>Excl. cache</dt><dd class="key">—</dd>
+    </dl>
+    <p>Made in one run from the prompt, with no comments or changes from the user. Token counters are not exposed to the model in Kimi Work, so they are left blank.</p>
+    </div>
+  </section>
+  <div class="panel" id="panel" role="tabpanel">
+    <iframe id="view" title="Исаакиевский собор"></iframe>
+  </div>
+  <script>
+    "use strict";
+    (function () {
+      const tabs = [...document.querySelectorAll("[role=tab]")];
+      const panel = document.getElementById("panel"), view = document.getElementById("view");
+      const stats = [...document.querySelectorAll(".stats > [data-key]")];
+
+      function select(tab, focus) {
+        for (const t of tabs) {
+          t.setAttribute("aria-selected", String(t === tab));
+          t.tabIndex = t === tab ? 0 : -1;
+        }
+        for (const s of stats) s.hidden = s.dataset.key !== tab.dataset.key;
+        panel.setAttribute("aria-labelledby", tab.id);
+        view.title = "Исаакиевский собор, модель " + tab.textContent;
+        if (view.getAttribute("src") !== tab.dataset.src) view.src = tab.dataset.src;
+        history.replaceState(null, "", "#" + tab.dataset.key);
+        if (focus) tab.focus();
+      }
+
+      tabs.forEach(tab => tab.addEventListener("click", () => select(tab)));
+      document.querySelector("[role=tablist]").addEventListener("keydown", e => {
+        const i = tabs.indexOf(document.activeElement);
+        if (i < 0) return;
+        const next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+        if (next === undefined) return;
+        e.preventDefault();
+        select(tabs[(next + tabs.length) % tabs.length], true);
+      });
+      select(tabs.find(t => location.hash === "#" + t.dataset.key) || tabs[0]);
+    })();
+  </script>
+</body>
+</html>

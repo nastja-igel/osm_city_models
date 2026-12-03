@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0C0D0F">
+  <title>Санкт-Петербург · Исаакиевский собор</title>
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="fonts/plex-mono.ttf" as="font" type="font/ttf" crossorigin>
+  <style>
+    @font-face{font-family:"IBM Plex Mono";src:url("fonts/plex-mono.ttf") format("truetype");font-display:swap}
+    *{box-sizing:border-box}
+    html,body{width:100%;height:100%;overflow:hidden;margin:0;background:#0C0D0F;color:#F7F7F5}
+    canvas{display:block;width:100%;height:100%;touch-action:manipulation}
+    header{position:fixed;top:max(32px,env(safe-area-inset-top));right:max(40px,env(safe-area-inset-right));text-align:right;font:400 12px/1.4 "IBM Plex Mono",monospace;letter-spacing:.06em;pointer-events:none}
+    h1{font:inherit;letter-spacing:inherit;margin:0}
+    a{pointer-events:auto;color:#5E6368;font-size:10px;letter-spacing:normal;text-decoration:none;display:inline-block;margin-top:4px}
+    a:hover,a:focus-visible{color:#B9C8FF;text-decoration:underline}
+    @media(max-width:700px),(max-height:500px){
+      header{top:max(16px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right));font-size:min(12px,3vw)}
+    }
+  </style>
+  <script defer src="models.js"></script>
+  <script defer src="scene.js"></script>
+</head>
+<body>
+  <canvas aria-hidden="true"></canvas>
+  <header lang="en">
+    <h1>SAINT PETERSBURG · ST. ISAAC’S CATHEDRAL</h1>
+    <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Map © OpenStreetMap contributors</a>
+  </header>
+</body>
+</html>

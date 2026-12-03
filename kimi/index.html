@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0C0D0F">
+  <title>Санкт-Петербург · Исаакиевский собор</title>
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="../fonts/plex-mono.ttf" as="font" type="font/ttf" crossorigin>
+  <style>
+    @font-face{font-family:"IBM Plex Mono";src:url("../fonts/plex-mono.ttf") format("truetype");font-display:swap}
+    html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#0C0D0F}
+    canvas{position:fixed;inset:0;display:block}
+    header{position:fixed;z-index:1;top:max(32px,env(safe-area-inset-top));right:max(40px,env(safe-area-inset-right));
+      text-align:right;font:400 12px/1.5 "IBM Plex Mono",monospace;letter-spacing:.06em}
+    header h1{margin:0;font:inherit;text-transform:uppercase;color:#F7F7F5}
+    header a{color:#5E6368;font-size:10px;text-decoration:none;letter-spacing:.02em}
+    header a:hover{color:#B9C8FF}
+    @media (max-width:700px){
+      header{top:max(16px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right))}
+    }
+  </style>
+</head>
+<body>
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <header>
+    <h1>Saint Petersburg · St Isaac's Cathedral</h1>
+    <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Map © OpenStreetMap contributors</a>
+  </header>
+  <script src="models.js"></script>
+  <script src="scene.js"></script>
+</body>
+</html>

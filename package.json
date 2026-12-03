@@ -1,0 +1,9 @@
+{
+  "name": "city-models-test",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Сцены «Санкт-Петербург · Исаакиевский собор»: вкладки Astra, Opus, Kimi",
+  "scripts": {
+    "dev": "node serve.js"
+  }
+}
